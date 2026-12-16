@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дмитрий Пайметьев — Портфолио</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="D:\Site Globus New\picture\logo.jpg" alt="Логотип">
+    </div>
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#achievements">Достижения</a>
+      <a href="#project">Мой проект</a>
+    </nav>
+  </header>
+
+  <!-- ОБЛОЖКА -->
+  <div class="hero">
+    <h1>Дмитрий Пайметьев</h1>
+    <p>Вступайте в СПуО «Кайман» и ОСД «Клюква»</p>
+     <div class="hero-photos">
+      <img class="hero-photo photo-left"  src="D:\Site Globus New\picture\photo5.jpg" alt="Фото слева">
+      <img class="hero-photo photo-center" src="D:\Site Globus New\picture\photo6.jpg" alt="Фото по центру">
+      <img class="hero-photo photo-right" src="D:\Site Globus New\picture\photo7.jpg" alt="Фото справа">
+    </div>
+  </div>
+
+  <!-- ОБО МНЕ -->
+  <section id="about" class="about">
+    <h2>Обо мне</h2>
+    <p>Привет всем! Меня зовут Дима. Я крутой химик, а ещё волонтёр, тик-токер,
+       занимаюсь волейболом. Хожу на военную кафедру, состою в СПуО «Кайман»
+       (вступайте все!). Я Молодеееец!!!!</p>
+  </section>
+
+  <!-- ДОСТИЖЕНИЯ + СЛАЙДЕР -->
+  <section id="achievements" class="achievements">
+    <h2>Достижения</h2>
+    <ul>
+      <li>Открытые соревнования по волейболу «МИКСТ – 2024» — наша команда заняла 2 место</li>
+      <li>Открытые соревнования по волейболу «МИКСТ – 2025» — наша команда заняла 1 место</li>
+      <li>Межрегиональный турнир среди юношей 2008–2009 гг. — заняли 3 место</li>
+      <li>Награждён грамотой за 2 место по метанию гранаты в соревнованиях областного этапа
+          открытого весеннего фестиваля Кировской области военно-прикладных видов спорта</li>
+    </ul>
+
+    <div class="slider">
+      <div class="slides" id="slides">
+        <img src="D:\Site Globus New\picture\photo1.jpg" alt="Фото 1">
+        <img src="D:\Site Globus New\picture\photo2.jpg" alt="Фото 2">
+        <img src="D:\Site Globus New\picture\photo3.jpg" alt="Фото 3">
+        <img src="D:\Site Globus New\picture\photo4.jpg" alt="Фото 4">
+      </div>
+      <button class="slider-btn prev" onclick="moveSlide(-1)">❮</button>
+      <button class="slider-btn next" onclick="moveSlide(1)">❯</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- МОЙ ПРОЕКТ -->
+  <section id="project" class="about">
+    <h2>Мой проект</h2>
+    <p>Здесь будет описание моего спортивного проекта.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Дмитрий Пайметьев</p>
+    <div class="socials">
+      <a href="https://vk.ru/id447671533" target="_blank" title="ВКонтакте">VK</a>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.getElementById('slides');
+    const total = slides.children.length;
+    const dotsContainer = document.getElementById('dots');
+    let current = 0;
+
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goTo(i);
+      dotsContainer.appendChild(dot);
+    }
+    const dots = dotsContainer.querySelectorAll('.dot');
+
+    function update() {
+      slides.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function moveSlide(dir) {
+      current = (current + dir + total) % total;
+      update();
+    }
+
+    function goTo(i) {
+      current = i;
+      update();
+    }
+
+    setInterval(() => moveSlide(1), 5000);
+  </script>
+
+</body>
+</html>
