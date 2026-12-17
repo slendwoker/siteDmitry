@@ -337,3 +337,92 @@ footer p { color: #ccc; margin-bottom: 15px; }
 .photo-center:hover {
   transform: translateX(-50%) scale(1.05);
 }
+
+/* ===== МОЙ ПРОЕКТ ===== */
+
+.project-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 100px 40px 60px;
+}
+
+.project-card {
+  text-align: center;
+  padding: 45px 35px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 183, 3, 0.5);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+  transition: 0.4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 40px rgba(255, 183, 3, 0.2);
+}
+
+.project-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.project-card h3 {
+  font-size: 1.8rem;
+  color: #ffb703;
+  margin-bottom: 20px;
+}
+
+.project-card p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #fff;
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+.project-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 17px 35px;
+  border-radius: 40px;
+  text-decoration: none;
+  color: #222;
+  font-size: 18px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff8c00, #ffb703);
+  box-shadow: 0 6px 20px rgba(255, 183, 3, 0.4);
+  transition: 0.3s ease;
+}
+
+.project-button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 10px 30px rgba(255, 183, 3, 0.7);
+}
+
+.project-button .arrow {
+  font-size: 23px;
+  transition: 0.3s ease;
+}
+
+.project-button:hover .arrow {
+  transform: translateX(6px);
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .project-card {
+    padding: 30px 20px;
+  }
+
+  .project-card h3 {
+    font-size: 1.4rem;
+  }
+
+  .project-button {
+    padding: 14px 25px;
+    font-size: 16px;
+  }
+}
